@@ -556,7 +556,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:14;opa
 body.breathing .cup .steam i{background:radial-gradient(ellipse at 50% 80%,rgba(255,255,255,1),rgba(255,255,255,0) 68%);filter:blur(1px)}
 body.breathing::after{opacity:1}
 .snd{white-space:nowrap}
-@media (max-width:440px){ .right{gap:4px} .right .snd{font-size:13px;padding:3px 8px} h1{font-size:22px} header{flex-wrap:wrap;row-gap:4px} header h1{flex:1 1 100%;text-align:center} header .right{flex:1 1 100%;justify-content:center} }
+.right{gap:4px} .right .snd{font-size:13px;padding:3px 8px} h1{font-size:22px} header{flex-wrap:wrap;row-gap:4px} header h1{flex:1 1 100%;text-align:center} header .right{flex:1 1 100%;justify-content:center;flex-wrap:wrap;row-gap:4px}
 body.hide-desk #minicandle,body.hide-desk #deskdrink{opacity:0!important;transform:translateY(8px);transition:opacity .6s,transform .6s}
 #deskdrink{transition:opacity .6s,transform .6s}
 body.breathing header,body.breathing #order,body.breathing #hint,body.breathing .cafe .steps,body.breathing #deskdrink{opacity:.12;transition:opacity 2s}
@@ -582,6 +582,47 @@ body.breathing .cafe{z-index:15;position:relative}
 .dex{position:fixed;inset:0;z-index:40;background:rgba(90,64,51,.35);display:flex;justify-content:center;align-items:flex-start;overflow:auto;
   padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .dex[hidden]{display:none}
+/* 店里的区域导航、左右箭头 */
+.roomnav{display:flex;justify-content:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin-top:-2px}
+.roomnav::-webkit-scrollbar{display:none}
+.rn{flex:none;font-family:var(--font-display);font-size:13px;color:var(--ink);background:rgba(255,253,247,.9);border:1.5px solid rgba(90,64,51,.45);border-radius:999px;padding:3px 11px;cursor:pointer;position:relative;transition:background .2s,border-color .2s}
+.rn.on{background:var(--kraft);border-color:var(--ink)}
+.rn.todo::after{content:"";position:absolute;right:2px;top:1px;width:7px;height:7px;border-radius:50%;background:#e2708a}
+.roomwrap{position:relative}
+.rarrow{position:absolute;top:50%;translate:0 -50%;z-index:7;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:rgba(255,253,247,.9);color:var(--ink);font-size:22px;line-height:1;padding:0 0 3px;cursor:pointer;box-shadow:0 2px 6px rgba(90,64,51,.25);transition:opacity .25s}
+.rarrow.l{left:6px}.rarrow.r{right:6px}
+.rarrow.off{opacity:0;pointer-events:none}
+@media (hover:none){ .rarrow{width:28px;height:28px;font-size:18px;opacity:.85} }
+.room.dragging,.zitems.dragging{cursor:grabbing;user-select:none}
+.room.dragging *{pointer-events:none}
+/* 小提示 */
+#coach{position:fixed;inset:0;z-index:90;animation:fadeIn .25s}
+#coach.out{opacity:0;transition:opacity .2s}
+.c-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(60,40,30,.45),0 0 0 3px #fff6d8 inset;pointer-events:none;transition:all .15s}
+.c-bub{box-sizing:border-box;position:fixed;background:var(--white);border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px 10px;box-shadow:3px 4px 0 rgba(90,64,51,.2);font-size:14px;line-height:1.6;color:var(--ink);animation:lcIn .4s cubic-bezier(.3,1.3,.5,1) both}
+.c-bub b{color:#b06a4f}
+.c-bub .ic{height:1.1em}
+.c-ok{display:block;margin:8px 0 0 auto;font-family:var(--font-display);font-size:14px;color:var(--ink);background:var(--kraft);border:2px solid var(--ink);border-radius:999px;padding:3px 14px;cursor:pointer}
+.c-arrow{position:absolute;width:14px;height:14px;background:var(--white);border:2.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.c-arrow.up{top:-9px;border-right:0;border-bottom:0}
+.c-arrow.down{bottom:-9px;border-left:0;border-top:0}
+/* 开场故事 */
+#intro{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(90,64,51,.4);padding:16px;animation:fadeIn .3s}
+.in-card{box-sizing:border-box;width:min(380px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--white);background-image:repeating-linear-gradient(transparent 0 29px,rgba(214,186,150,.28) 29px 30px);border:2.5px solid var(--ink);border-radius:20px;padding:20px 18px 16px;box-shadow:4px 5px 0 rgba(90,64,51,.18);animation:lcIn .5s cubic-bezier(.3,1.3,.5,1) both}
+.in-body{min-height:250px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.in-body h2{font-family:"Long Cang",var(--font-display);font-weight:400;font-size:28px;text-align:center;margin:0 0 8px}
+.in-body p{margin:0 0 8px}
+.in-body b{color:#b06a4f;font-weight:600}
+.in-cat{display:block;width:96px;height:96px;margin:-6px auto 0}
+.in-steps,.in-feats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.in-steps li,.in-feats li{display:flex;align-items:flex-start;gap:8px;background:rgba(255,253,247,.85);border:1.5px dashed rgba(90,64,51,.3);border-radius:12px;padding:6px 10px}
+.in-steps .ic,.in-feats .ic{height:1.5em;flex:none;margin-top:2px}
+.in-note{text-align:center;font-family:"Long Cang",var(--font-display);font-size:19px;margin-top:10px!important}
+.in-dots{display:flex;justify-content:center;gap:7px;margin:10px 0 12px}
+.in-dots i{width:8px;height:8px;border-radius:50%;background:rgba(90,64,51,.25);transition:all .2s}
+.in-dots i.on{background:var(--ink);width:20px;border-radius:4px}
+#helpbtn{min-width:30px;padding-left:9px;padding-right:9px}
+
 #live{position:fixed;inset:0;pointer-events:none;z-index:30}
 #live[hidden]{display:none}
 .lv-top{position:absolute;left:12px;bottom:calc(390px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;font-size:12px;background:rgba(90,64,51,.78);color:#fff;border-radius:999px;padding:3px 4px 3px 10px;pointer-events:auto}
@@ -677,7 +718,7 @@ body.breathing .cafe{z-index:15;position:relative}
 <div class="app">
   <header>
     <h1 id="shopname" role="button" tabindex="0" title="给小铺取个名字">盲勺小铺</h1>
-    <div class="right"><span class="count" id="count"></span><button class="snd" id="dexbtn" type="button" hidden>图鉴</button><button class="snd" id="livebtn" type="button"><i></i>直播</button><button class="snd" id="snsbtn" type="button" title="小铺的 SNS" aria-label="小铺的 SNS"><img class="ic" src="assets/ic-video.webp" alt="">SNS</button><button class="snd" id="aromabtn" hidden type="button" title="点香薰" aria-label="点香薰"><img class="ic" src="assets/ic-candle.webp" alt=""></button><button class="snd" id="deskbtn" type="button" aria-pressed="true" title="桌角的茶杯和香薰">摆件</button><button class="snd" id="mus" type="button" aria-pressed="true"><img class="ic" src="assets/ic-notes.webp" alt=""></button><button class="snd" id="snd" type="button" aria-pressed="true"><img class="ic" src="assets/ic-note.webp" alt=""></button></div>
+    <div class="right"><span class="count" id="count"></span><button class="snd" id="dexbtn" type="button" hidden>图鉴</button><button class="snd" id="helpbtn" type="button" title="玩法说明" aria-label="玩法说明">?</button><button class="snd" id="livebtn" type="button"><i></i>直播</button><button class="snd" id="snsbtn" type="button" title="小铺的 SNS" aria-label="小铺的 SNS"><img class="ic" src="assets/ic-video.webp" alt="">SNS</button><button class="snd" id="aromabtn" hidden type="button" title="点香薰" aria-label="点香薰"><img class="ic" src="assets/ic-candle.webp" alt=""></button><button class="snd" id="deskbtn" type="button" aria-pressed="true" title="桌角的茶杯和香薰">摆件</button><button class="snd" id="mus" type="button" aria-pressed="true"><img class="ic" src="assets/ic-notes.webp" alt=""></button><button class="snd" id="snd" type="button" aria-pressed="true"><img class="ic" src="assets/ic-note.webp" alt=""></button></div>
   </header>
   <div id="order"></div>
   <p class="hint" id="hint"></p>
@@ -1071,7 +1112,7 @@ function newOrder(){ setTimeout(()=>LIVE.on&&liveEvent('guest',G.name),1500);
   if(wi>=0) lastWish=wi; lastName=name;
   const theme=wish.box;
   G = {stage:'order', theme, wish, wi, name, back, visits:(CUST[name]?.visits||0)+1, no:'#EU'+(10000+rnd(89999)),
-       msg, note:null, beads:[], need:[], picked:[], gifts:[], scoops:0, want:pickScoops(), video:done>=1 && Math.random()<.22, videoDone:false, treat:false, scentWish: TUT.aroma && Math.random()<.35 ? pick(Object.keys(SCENTS)) : null, packStep:0, gold:false, lit:G?.lit||false, scent:G?.scent, custom:G?.custom};
+       msg, note:null, beads:[], need:[], picked:[], gifts:[], scoops:0, want:pickScoops(), video:(done===1&&!POSTS.length) || (done>=1 && Math.random()<.22), videoDone:false, treat:false, scentWish: TUT.aroma && Math.random()<.35 ? pick(Object.keys(SCENTS)) : null, packStep:0, gold:false, lit:G?.lit||false, scent:G?.scent, custom:G?.custom};
   document.documentElement.style.setProperty('--theme', COLORS[theme].f);
   document.documentElement.style.setProperty('--theme-d', COLORS[theme].d);
   document.documentElement.style.setProperty('--tint', `hue-rotate(${HUE[theme]}deg)`);
@@ -1101,6 +1142,7 @@ function render(){
   if(G.lit) setGlow(true); else { const m=$('minicandle'); if(m) m.classList.remove('on'); }
   $('aromabtn')?.classList.toggle('lit',!!G.lit); $('aromabtn')?.classList.toggle('nudge',!G.lit && TUT.aroma);
   document.body.classList.toggle('at-shelf', G.stage==='shelf');
+  updUnlocks();
   const st=$('stage'), act=$('action'), hint=$('hint');
   act.disabled=false; act.onclick=null; hint.hidden=false;
 
@@ -1108,11 +1150,18 @@ function render(){
     hint.textContent = `读读 ${G.name} 的留言，想想 TA 会喜欢什么`;
     st.innerHTML = `<div class="table"><div class="jar">${jarArt()}</div><div class="plate">${plateArt()}</div><div class="plate-beads" id="pb"></div><img class="spoon" id="spoon" src="assets/spoon-full.webp" alt=""></div>`;
     scoopAction();
+    if(!G.scoops){
+      tip('order',`客人的留言里写着 TA 喜欢的感觉。<br>点下面的按钮，用勺子<b>舀一勺珠子</b>吧。`,'#action');
+      if(G.video) tip('video',`这位客人<b>同意拍打包视频</b>，会多赠一勺珠子。<br>寄出后，打包视频会投稿到你的 <b>SNS</b>，粉丝们都能看到。`,'.vtag');
+      if(done>=2) tip('live',`你也是一位小博主～<br>点<b>「直播」</b>，可以边打包边看粉丝们的弹幕。`,'#livebtn');
+      if(done>=3) tip('help',`忘了怎么玩的时候，点这个<b>「?」</b>可以再看一遍说明。`,'#helpbtn');
+    }
   }
   else if(G.stage==='list'){
     hint.textContent= G.wish.free ? `${G.name} 说不限品种！挑 ${G.freeN} 件你觉得可爱的，任何货架都可以` : `每颗珠子都是一件小物，去店里帮 ${G.name} 找回来吧`;
     st.innerHTML = listCardHTML();
     st.querySelector('.lc-all summary')?.addEventListener('click',()=>SFX.rustle());
+    tip('list',`这是今天的小清单：<b>珠子 → 小物 → 在店里哪里</b>。<br>记一下，然后去店里找吧。`,'.lcard');
     act.textContent='去货架挑货'; act.onclick=()=>{G.stage='shelf'; G.view='room'; G.roomScroll=0; buildShelf(); render();};
   }
   else if(G.stage==='shelf'){
@@ -1126,6 +1175,9 @@ function render(){
     st.querySelector('.zshelf').scrollTop=prevScroll;
     st.querySelectorAll('.zshelf .item,.dlook .item').forEach(b=>b.onclick=()=>take(+b.dataset.i,b));
     st.querySelector('.rback').onclick=()=>backToRoom(st);
+    st.querySelectorAll('.zrow.many .zitems').forEach(e=>dragScroll(e,{wheel:false}));
+    tip('zone',`点一下商品，就会放进下面的<b>托盘</b>。<br>清单以外多拿的，会变成送给客人的<b>小心意</b>（最多 3 件）。点托盘里的东西可以放回去。`,'.zshelf');
+    if(Z.drawers&&Z.drawers.length) tip('drawer',`下面的<b>抽屉</b>也能拉开，贴纸、明信片这些小东西都放在里面。`,'.drw');
     bindGo(st);
     st.querySelectorAll('.drw:not(.empty)').forEach(b=>b.onclick=()=>{ const c=b.dataset.c; G.drawer=c; SFX.drawer(true);
       const sc=st.querySelector('.zshelf').scrollTop; render(); st.querySelector('.zshelf').scrollTop=sc; animDrawerOpen(st); });
@@ -1204,6 +1256,7 @@ function render(){
     st.querySelectorAll('.atab').forEach(b=>b.onclick=()=>{ if(G.amode===b.dataset.m) return; G.amode=b.dataset.m; SFX.pick(); render(); });
     if(G.scentWish){ const W=SCENTS[G.scentWish], m=scentMatch();
       st.querySelector('.atabs').insertAdjacentHTML('afterend',`<p class="swish" style="--sc:${W.c}">${ic('candle')}${escH(G.name)} 想闻到「${W.n}」${m?'　'+ic('check'):''}<small>${m?'刚刚好':`经典配方里有，或者调香时加一瓶 ${W.oils.slice(0,3).map(o=>OILS[o].split('·')[0]).join(' / ')}…`}</small></p>`); }
+    tip('aroma',`打包前点一支香薰吧。<br><b>自己调香</b>：选 1～3 瓶精油；<b>经典配方</b>：直接点燃。<br>香气会跟着盒子一起寄出去，一支能陪你 2 单。`,'.atabs');
     if(G.side){ st.firstElementChild.insertAdjacentHTML('afterbegin','<button type="button" class="sideback">‹ '+(G.sideFrom&&G.sideFrom.stage!=='shelf'?'回去':'回到店里')+'</button>'); st.querySelector('.sideback').onclick=()=>{ SFX.pick(); backToShop(); };
       if(!G.lit) hint.textContent='想换一种香气就点燃新的一支，不想换就回到店里'; }
   }
@@ -1217,6 +1270,7 @@ function render(){
       G.toPack=[...G.picked,...G.gifts].map((p,k)=>({...p,k,placed:false}));
     }
     packUI();
+    tip('pack',`跟着下面的按钮一步步来：铺纸、放小物（${FINE?'拖进盒子':'拖进盒子'}或点一下）、写卡片、盖纸、封箱、系丝带。`,'#boxwrap');
   }
   else if(G.stage==='done'){
     // 不打分：顾客的回信总能在盒子里找到让 TA 开心的东西
@@ -1249,6 +1303,8 @@ function render(){
       <div class="letter-body">${lines.map((l,i)=>`<p style="animation-delay:${.6+i*1.1}s">${l}</p>`).join('')}</div>
       <div class="mini" style="animation-delay:${.6+lines.length*1.1}s">${all.map(p=>`<span class="mi ${p===star?'fav':''}" title="${SETS[p.color].n}">${itemArt(p.cat,p.color)}</span>`).join('')}</div>
       <p class="newdex" style="animation-delay:${1+lines.length*1.1}s">${G.newDex?`图鉴里多了 ${G.newDex} 件小物`:'这些小物都已经在图鉴里啦'}</p></div>`;
+    tip('done',`客人寄来了回信。<br>这里<b>没有分数</b>，挑什么 TA 都会开心～`,'.letter',2600);
+    if(G.videoDone) tip('sns',`打包视频已经投稿到你的 <b>SNS</b> 啦！<br>点这里看看粉丝们的点赞和评论，也可以回复他们。`,'#snsbtn',3200);
     if(TUT.cafe){ act.textContent='等下一位客人'; act.onclick=nextGuest;
       if(!deskDrink){ st.querySelector('.result').insertAdjacentHTML('beforeend','<button type="button" class="softoffer" id="softcafe">'+ic('coffee')+'杯子空了，泡一杯再等客人？</button>'); $('softcafe').onclick=()=>{ SFX.pick(); openCafe(false); }; } }
     else { act.textContent='泡杯喝的，等下一位客人'; act.onclick=()=>openCafe(false); }
@@ -1430,6 +1486,7 @@ function openCafe(side){
   const all=Object.entries(DRINKS);
   st.innerHTML=`<div class="cafe-wrap"><h3 class="cafe-h">今日的茶</h3><div class="cafe-menu">${all.filter(x=>x[1].tea).map(card).join('')}</div>
     <h3 class="cafe-h">饮品</h3><div class="cafe-menu">${all.filter(x=>!x[1].tea).map(card).join('')}</div></div>`;
+  tip('cafe',`忙完一单，泡一杯喝的歇一歇。<br>泡好后会跟着热气<b>慢慢呼吸三次</b>，一杯可以陪你 2 单。`,'.cafe-wrap');
   st.querySelectorAll('.drink').forEach(b=>b.onclick=()=>{ SFX.pick(); startDrink(b.dataset.k); });
   act.disabled=false; act.textContent= CAFE_SIDE ? '不喝了，回到店里' : '今天先不喝了'; act.onclick= CAFE_SIDE ? backToShop : nextGuest;
 }
@@ -1877,23 +1934,61 @@ function spotsHTML(H,R){
       <span class="rsign sm">${label}</span><img src="assets/${img}.webp" alt="" draggable="false">${k==='aroma'?'<span class="rflame"></span>':''}${k==='cafe'&&D?'<span class="rsteam"></span>':''}</div>`;
   return sp('aroma',.918,.105,candle,'香薰',(G.lit?'lit':'need')+(G.scentWish&&!scentMatch()&&G.lit?' need':'')) + sp('cafe',.962,.085,cup,'饮品',D?(D.hot?'hot':''):'empty need');
 }
+/* 电脑上横向滑动：鼠标拖拽带惯性；滚轮上下滚 = 左右走；拖动后不会误点 */
+const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+function dragScroll(el,{wheel=true}={}){
+  if(el._ds) return; el._ds=1;
+  let d=null, v=0, raf=0;
+  el.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.button!==0) return; cancelAnimationFrame(raf);
+    d={x:e.clientX,s:el.scrollLeft,m:false,id:e.pointerId,t:performance.now(),lx:e.clientX}; v=0; });
+  el.addEventListener('pointermove',e=>{ if(!d||e.pointerId!==d.id) return; const dx=e.clientX-d.x;
+    if(!d.m&&Math.abs(dx)>5){ d.m=true; try{ el.setPointerCapture(e.pointerId); }catch(_){} el.classList.add('dragging'); el.style.scrollSnapType='none'; el.style.scrollBehavior='auto'; }
+    if(d.m){ const now=performance.now(); v=v*.4+.6*(e.clientX-d.lx)/Math.max(8,now-d.t); d.t=now; d.lx=e.clientX; el.scrollLeft=d.s-dx; } });
+  const up=()=>{ if(!d) return; const moved=d.m; d=null; el.classList.remove('dragging');
+    if(!moved){ el.style.scrollSnapType=''; el.style.scrollBehavior=''; return; }
+    el._justDragged=true; setTimeout(()=>el._justDragged=false,60);
+    let vel=-v*16; const step=()=>{ if(Math.abs(vel)<.5){ el.style.scrollSnapType=''; el.style.scrollBehavior=''; return; } el.scrollLeft+=vel; vel*=.93; raf=requestAnimationFrame(step); };
+    raf=requestAnimationFrame(step); };
+  el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up); el.addEventListener('lostpointercapture',up);
+  el.addEventListener('click',e=>{ if(el._justDragged){ e.stopPropagation(); e.preventDefault(); } },true);
+  if(wheel) el.addEventListener('wheel',e=>{
+    if(e.ctrlKey||el.scrollWidth<=el.clientWidth+2) return;
+    if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)) return;           // 触控板横向滑动交给浏览器
+    const max=el.scrollWidth-el.clientWidth, dy=e.deltaMode===1?e.deltaY*32:e.deltaY;
+    if((dy<0&&el.scrollLeft<=0)||(dy>0&&el.scrollLeft>=max-1)) return;   // 到头了就让页面正常上下滚
+    e.preventDefault(); cancelAnimationFrame(raf); el.scrollLeft=Math.max(0,Math.min(max,el.scrollLeft+dy*1.1)); },{passive:false});
+}
 function renderRoom(st){
   const hint=$('hint');
-  hint.textContent = done<3 ? (G.wish.free ? `左右滑动逛逛，挑 ${G.freeN} 件可爱的` : '左右滑动逛逛，点柜子走近看') : '';
+  const how = FINE ? '滚轮或拖动' : '左右滑动';
+  hint.textContent = done<3 ? (G.wish.free ? `${how}逛逛，挑 ${G.freeN} 件可爱的` : `${how}逛逛，点柜子走近看`) : '';
   hint.hidden = !hint.textContent;
   // 房间高度：尽量让房间、托盘、下面的按钮在一屏里看全（托盘不会盖住柜台）
   st.innerHTML = chipsHTML();
   const top = st.lastElementChild.getBoundingClientRect().bottom + window.scrollY;
-  const H=Math.round(Math.max(330, Math.min(520, window.innerHeight*.66, window.innerHeight - top - 10 - 58 - 10 - 70)));
-  st.innerHTML = chipsHTML() + roomHTML(H) + `<div class="tray">${trayHTML()}</div>`;
+  const H=Math.round(Math.max(320, Math.min(520, window.innerHeight*.64, window.innerHeight - top - 10 - 58 - 10 - 70 - 36)));
+  const navItems=[...[...ZONES].sort((a,b)=>LAYOUT[a.id].x-LAYOUT[b.id].x).map(z=>({k:z.id,n:z.n,todo:z.cats.some(id=>G.need.includes(id)&&!G.picked.some(p=>p.cat===id))})),{k:'counter',n:'柜台'}];
+  st.innerHTML = chipsHTML() + `<div class="roomnav" role="tablist" aria-label="店里的区域">${navItems.map(i=>`<button type="button" class="rn ${i.todo?'todo':''}" data-to="${i.k}">${i.n}</button>`).join('')}</div>`
+    + `<div class="roomwrap">${roomHTML(H)}<button type="button" class="rarrow l" aria-label="往左走">‹</button><button type="button" class="rarrow r" aria-label="往右走">›</button></div>` + `<div class="tray">${trayHTML()}</div>`;
   const room=$('room'), bg=$('rbg'), fg=$('rfg');
+  dragScroll(room);
+  const goTo=k=>{ const el = k==='counter' ? room.querySelector('.rspot-aroma') : room.querySelector(`.rfix[data-z="${k}"]`); if(!el) return;
+    const x=(k==='counter'? el.offsetLeft : el.offsetLeft+el.offsetWidth/2) - room.clientWidth/2; room.scrollTo({left:x,behavior:'smooth'}); SFX.pick(); };
+  st.querySelectorAll('.rn').forEach(b=>b.onclick=()=>goTo(b.dataset.to));
+  const step=dir=>room.scrollBy({left:dir*room.clientWidth*.7,behavior:'smooth'});
+  st.querySelector('.rarrow.l').onclick=()=>step(-1); st.querySelector('.rarrow.r').onclick=()=>step(1);
+  const navSync=()=>{ const max=room.scrollWidth-room.clientWidth, c=room.scrollLeft+room.clientWidth/2;
+    st.querySelector('.rarrow.l').classList.toggle('off',room.scrollLeft<=4); st.querySelector('.rarrow.r').classList.toggle('off',room.scrollLeft>=max-4);
+    let best=null,bd=1e9; st.querySelectorAll('.rn').forEach(b=>{ const k=b.dataset.to, el= k==='counter'?room.querySelector('.rspot-aroma'):room.querySelector(`.rfix[data-z="${k}"]`); if(!el) return; const d=Math.abs(el.offsetLeft+el.offsetWidth/2-c); if(d<bd){bd=d;best=b;} });
+    if(room.scrollLeft>=max-4) best=st.querySelector('.rn[data-to="counter"]');
+    st.querySelectorAll('.rn').forEach(b=>b.classList.toggle('on',b===best)); };
+  room.addEventListener('scroll',()=>requestAnimationFrame(navSync),{passive:true});
   const par=()=>{ const s=room.scrollLeft; G.roomScroll=s; };
   room.addEventListener('scroll',par,{passive:true});
-  room.scrollLeft=G.roomScroll||0; par();
-  // 鼠标也能拖着走
-  let drag=null; room.onpointerdown=e=>{ if(e.pointerType!=='mouse') return; drag={x:e.clientX,s:room.scrollLeft,m:0}; };
-  room.onpointermove=e=>{ if(!drag) return; const dx=e.clientX-drag.x; if(Math.abs(dx)>4) drag.m=1; room.scrollLeft=drag.s-dx; };
-  window.addEventListener('pointerup',()=>{ setTimeout(()=>drag=null,0); },{once:true});
+  room.scrollLeft=G.roomScroll||0; par(); navSync();
+  tip('room', FINE ? `这就是你的小店！<br>用<b>滚轮、拖动</b>或两侧的<b>箭头</b>左右逛，点一个柜子就能走近看。` : `这就是你的小店！<br><b>左右滑动</b>逛逛，点一个柜子就能走近看。`,'#room');
+  tip('nav',`点这里可以直接走到某个区域。<br>最右边是<b>柜台</b>：随时可以换一支<b>香薰</b>、泡一杯<b>饮品</b>。`,'.roomnav');
+  const drag=null;   // 拖动后的误点由 dragScroll 统一拦截
   st.querySelectorAll('.rfix').forEach(f=>{ const go=()=>{ if(drag&&drag.m) return; zoomInto(st,f); }; f.onclick=go; f.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });
   st.querySelectorAll('.rspot').forEach(f=>{ const go=()=>{ if(drag&&drag.m) return; SFX.pick();
       if(f.dataset.spot==='aroma'){ openAromaSide(); } else openCafe(true); };
@@ -2331,6 +2426,81 @@ let SHOP=''; try{ SHOP=localStorage.getItem('scoop-shopname')||''; }catch(e){}
 const shopTitle=()=> SHOP ? `${SHOP}的盲勺小铺` : '盲勺小铺';
 function showShopName(){ const h=$('shopname'), t=shopTitle(); h.textContent=t; document.title=t;
   h.style.fontSize = t.length>8 ? `clamp(15px,${(150/t.length).toFixed(1)}px,22px)` : ''; }
+
+/* ================= 新手引导：开场故事 + 一步步出现的小提示 ================= */
+let TIPS={}; try{ TIPS=JSON.parse(localStorage.getItem('scoop-tips')||'{}'); }catch(e){}
+const saveTips=()=>{ try{ localStorage.setItem('scoop-tips',JSON.stringify(TIPS)); }catch(e){} };
+const TIPQ=[]; let tipBusy=false;
+function tip(id,html,sel,delay=650){
+  if(TIPS[id]||TIPQ.some(t=>t.id===id)||($('coach')&&$('coach').dataset.id===id)) return;
+  TIPQ.push({id,html,sel}); if(!tipBusy){ tipBusy=true; setTimeout(nextTip,delay); }
+}
+function nextTip(){
+  if(document.querySelector('#intro,#namebox,.dex:not([hidden])')){ setTimeout(nextTip,700); return; }
+  const t=TIPQ.shift(); if(!t){ tipBusy=false; return; }
+  const el=typeof t.sel==='function'?t.sel():document.querySelector(t.sel);
+  if(!el||!el.getClientRects().length){ nextTip(); return; }       // 目标不在了，下次再提示
+  el.scrollIntoView({block:'nearest',inline:'nearest'});
+  document.body.insertAdjacentHTML('beforeend',`<div id="coach" data-id="${t.id}" role="dialog" aria-live="polite"><div class="c-hole"></div>
+    <div class="c-bub"><span class="c-arrow"></span><div class="c-txt">${t.html}</div><button type="button" class="c-ok">知道啦</button></div></div>`);
+  const c=$('coach'), hole=c.querySelector('.c-hole'), bub=c.querySelector('.c-bub'), arr=c.querySelector('.c-arrow');
+  let live=true;
+  const place=()=>{ if(!live) return; const r=el.getBoundingClientRect(), pad=6, vw=innerWidth, vh=innerHeight;
+    const L=Math.max(4,r.left-pad), T=Math.max(4,r.top-pad), W=Math.min(vw-8,r.width+pad*2), H=Math.min(vh-8,r.height+pad*2);
+    Object.assign(hole.style,{left:L+'px',top:T+'px',width:W+'px',height:H+'px'});
+    const bw=Math.min(320,vw-24), bh=bub.offsetHeight; bub.style.width=bw+'px';
+    const below = T+H+bh+18 < vh || T < bh+18 ? (T+H+bh+18 < vh) : false;
+    let top = below ? T+H+12 : T-bh-12; top=Math.max(8,Math.min(vh-bh-8,top));
+    let left=Math.max(12,Math.min(vw-bw-12, r.left+r.width/2-bw/2));
+    Object.assign(bub.style,{left:left+'px',top:top+'px'});
+    const ax=Math.max(16,Math.min(bw-16, r.left+r.width/2-left));
+    arr.style.left=ax+'px'; arr.className='c-arrow '+(below?'up':'down');
+    if(top+bh>T&&top<T+H) arr.style.display='none'; else arr.style.display='';
+    requestAnimationFrame(place); };
+  place();
+  const close=()=>{ if(!live) return; live=false; TIPS[t.id]=1; saveTips(); SFX.pick(); c.classList.add('out'); setTimeout(()=>{ c.remove(); setTimeout(nextTip,350); },220); };
+  c.querySelector('.c-ok').onclick=close;
+  setTimeout(()=>{ c.onclick=e=>{ if(!bub.contains(e.target)||e.target.classList.contains('c-ok')) close(); }; },350);
+}
+// 开场：你是谁、一单怎么做、后面会解锁什么
+const INTRO=[
+  {h:'欢迎来到你的小铺', b:`<p>你经营着一家小小的<b>盲勺小铺</b>，同时也是一位每天分享打包日常的小博主。</p>
+     <p>粉丝们下单后，你会为 TA 们舀上一勺「盲勺」，从店里挑选<b>文具、玩偶、饰品、杂货</b>，装进盒子寄出去。</p>`, art:'assets/cat-frames.webp'},
+  {h:'一单是这样完成的', b:`<ol class="in-steps">
+     <li>${ic('heart')}<span><b>读留言</b>，看看客人喜欢什么样的感觉</span></li>
+     <li>${ic('sparkle')}<span><b>舀一勺珠子</b>，每颗珠子对应一种小物</span></li>
+     <li>${ic('twinkle')}<span><b>在店里逛逛</b>，从柜子和抽屉里挑出合适的款式</span></li>
+     <li>${ic('gift')}<span><b>打包寄出</b>，再收到客人的回信</span></li></ol>`},
+  {h:'慢慢会解锁更多', b:`<ul class="in-feats">
+     <li>${ic('candle')}<span><b>香薰</b>：用精油调一支香，香气会跟着盒子一起寄出去</span></li>
+     <li>${ic('coffee')}<span><b>饮品</b>：泡一杯茶或咖啡，跟着热气慢慢呼吸</span></li>
+     <li>${ic('video')}<span><b>SNS</b>：同意拍视频的客人，打包过程会投稿给粉丝看</span></li>
+     <li>${ic('notes')}<span><b>直播</b>：边打包边看弹幕，和粉丝们一起开盒</span></li></ul>
+     <p class="in-note">没有分数，也没有倒计时，慢慢来就好。</p>`}
+];
+function openIntro(first){
+  let i=0; $('intro')?.remove();
+  document.body.insertAdjacentHTML('beforeend',`<div id="intro" role="dialog" aria-modal="true"><div class="in-card"><div class="in-body" id="inbody"></div>
+    <div class="in-dots">${INTRO.map((_,k)=>`<i data-k="${k}"></i>`).join('')}</div>
+    <div class="nb-btns"><button type="button" class="nb-skip" id="inprev"></button><button type="button" class="nb-ok" id="innext"></button></div></div></div>`);
+  const draw=()=>{ const P=INTRO[i];
+    $('inbody').innerHTML=`${i===0?'<canvas class="in-cat" width="200" height="200"></canvas>':''}<h2>${P.h}</h2>${P.b}`;
+    $('inbody').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300});
+    if(i===0){ const cv=$('inbody').querySelector('.in-cat'), g=cv.getContext('2d'); const d=()=>g.drawImage(CATS_IMG,(119%11)*200,Math.floor(119/11)*200,200,200,0,0,200,200); CATS_IMG.complete?d():CATS_IMG.addEventListener('load',d,{once:true}); }
+    document.querySelectorAll('#intro .in-dots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+    $('inprev').textContent = i===0 ? (first?'跳过':'关闭') : '上一页';
+    $('innext').textContent = i===INTRO.length-1 ? (first?'开店吧':'知道啦') : '下一页'; };
+  const finish=()=>{ $('intro').remove(); TIPS.intro=1; saveTips(); if(first){ try{ if(!localStorage.getItem('scoop-named')) openNameBox(true); }catch(e){} } };
+  $('innext').onclick=()=>{ SFX.pick(); if(i<INTRO.length-1){ i++; draw(); } else finish(); };
+  $('inprev').onclick=()=>{ SFX.pick(); if(i>0){ i--; draw(); } else finish(); };
+  draw();
+}
+// 功能按钮按进度出现：SNS 在第一条投稿后出现，直播在第三单出现
+function updUnlocks(){
+  const sns=$('snsbtn'), live=$('livebtn');
+  if(sns) sns.hidden = !(POSTS.length || done>=2 || TIPS.sns);
+  if(live) live.hidden = !(done>=2 || TIPS.live || LIVE.on);
+}
 function openNameBox(first){
   let box=$('namebox'); if(box) box.remove();
   document.body.insertAdjacentHTML('beforeend',`<div id="namebox" role="dialog" aria-modal="true" aria-labelledby="nbt"><div class="nb-card">
@@ -2353,8 +2523,11 @@ function openNameBox(first){
 showShopName();
 $('shopname').onclick=()=>{ SFX.pick(); openNameBox(false); };
 $('shopname').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openNameBox(false); } };
-try{ if(!localStorage.getItem('scoop-named')) setTimeout(()=>openNameBox(true),900); }catch(e){}
+try{ if(!localStorage.getItem('scoop-named')){ if(done===0&&!TIPS.intro) setTimeout(()=>openIntro(true),700); else setTimeout(()=>openNameBox(true),900); } }catch(e){}
+$('helpbtn').onclick=()=>{ SFX.pick(); openIntro(false); };
 $('dexbtn').onclick=openDex; $('livebtn').onclick=()=>{ SFX.pick(); LIVE.on?stopLive():startLive(); updLiveBtn(); }; $('snsbtn').onclick=openSNS; $('snsclose').onclick=()=>{ $('sns').hidden=true; }; $('aromabtn').onclick=openAromaSide; $('dexclose').onclick=()=>{ $('dex').hidden=true; };
+window.addEventListener('keydown',e=>{ if(G.stage!=='shelf'||G.view!=='room'||document.querySelector('#coach,#intro,#namebox,.dex:not([hidden])')) return;
+  const room=$('room'); if(!room) return; if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); room.scrollBy({left:(e.key==='ArrowRight'?1:-1)*room.clientWidth*.6,behavior:'smooth'}); } });
 $('dex').onclick=e=>{ if(e.target.id==='dex') $('dex').hidden=true; };
 (function boot(){
   const st=$('stage'), act=$('action'); act.disabled=true; act.textContent='小店准备中…';
