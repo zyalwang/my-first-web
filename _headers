@@ -9,3 +9,10 @@
 
 /xiaobo-island/manifest.webmanifest
   Cache-Control: no-cache
+
+
+/crush/*
+  Content-Security-Policy: default-src 'none'; media-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
