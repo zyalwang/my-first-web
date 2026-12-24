@@ -180,7 +180,7 @@ ul.d li{padding-left:22px;position:relative;margin:8px 0}ul.d li::before{content
 <section class="band nx"><div class="in"><h2 id="hNx"></h2><ol id="nS"></ol>
   <div class="gap" id="gMood"><h3 id="hMo"></h3><p id="mood"></p></div>
   <div class="gap" id="gAv"><h3>先别做的事</h3><div id="avoid"></div></div>
-  <div class="gap" id="gSay"><h3>可以这样发</h3><p class="say" id="say"></p><button class="btn" id="cpS">复制这句话</button></div>
+  <div class="gap" id="gSay"><h3 id="sayH">可以这样发</h3><p class="say" id="say"></p><p id="sayN" style="margin:0 0 14px"></p><button class="btn" id="cpS">复制这句话</button><button class="btn" type="button" id="snA" hidden>＋ 加入新聊天</button><button class="lk" type="button" id="snB" style="margin-top:8px"></button></div>
   <div class="gap"><h3>发出去之后</h3><div class="if" id="nI"></div></div>
   <div class="gap" id="gStop"><h3>看到这些，就停下来</h3><img class="pic" src="img/bye.jpg" width="960" height="879" loading="lazy" alt="夕阳下，女孩牵着小狗，微笑着挥手告别"><ul class="d" id="nX" style="margin-top:16px"></ul><p style="margin-top:16px;font-weight:700">停下来不是输了，是把自己带回家。</p></div>
 </div></section>
@@ -334,12 +334,17 @@ const SHAPE=`只回复一个 JSON 对象，字段如下，不要加别的字：
 "real":{"life":"TA现在可能想过什么样的生活，2句","seen":["聊天里真实看到的TA，带依据"],"guess":["她可能加上去的想象，聊天里并没有证据"],"ask":"一句真诚、TA能轻松回答的问题，用来了解TA真正想要什么","accept":"如果TA就是这样、不会为她改变，请她问自己的一个问题"},
 "you":{"good":["你做得好的地方，带具体例子"],"care":["温柔地指出可以调整的地方"]},
 "mine":{"intro":"用同样的口吻写她自己，两句，温暖有趣","charge":["让她开心的事"],"drain":["让她内耗的事"],"symptoms":[{"see":"她常说的话或做的事","mean":"真正可能的意思"}],"warning":["靠近她的人要知道的，包括她的底线"]},
-"next":{"steps":[{"when":"时间","do":"做什么"}],"message":"一条可以直接发的消息，接着你们聊过的内容，像她平时的语气。不适合发时留空","ifs":[{"case":"TA的反应","then":"你怎么做"}],"stop":["该停下来的信号"],"avoid":[{"no":"先别做的一件具体的事","why":"为什么可能把关系推远","instead":"可以换成怎么做"}],"brave":"这周可以做的一件小小的、真诚的勇敢的事。对方明显没兴趣时，写一件为她自己做的事"},
+"next":{"steps":[{"when":"时间","do":"做什么"}],"message":"一条可以直接发的消息，接着你们聊过的内容，像她平时的语气。不适合发时留空","hold":"message 留空时，说明现在为什么先不用发、等到什么时候再说，一两句；message 有内容时留空","ifs":[{"case":"TA的反应","then":"你怎么做"}],"stop":["该停下来的信号"],"avoid":[{"no":"先别做的一件具体的事","why":"为什么可能把关系推远","instead":"可以换成怎么做"}],"brave":"这周可以做的一件小小的、真诚的勇敢的事。对方明显没兴趣时，写一件为她自己做的事"},
 "mood":"现在的气氛：对方的状态和节奏怎样，现在适合靠近、保持还是放慢，2句",
 "warm":{"level":0到4的整数,"why":"依据，一句话"},
 "need":{"want":"你真正想要的，一句话","say":"可以平静说出口的一句话，不指责","line":"你的底线，一句话"},
 "facts":"给后续追问用的备忘：认识经过、关键事件、重要原话、最后一条消息是谁发的，400字内"}
 summary 直接说 TA 的状态和你们的关系，不要介绍材料是什么、什么时候放进来的，也不用写最后一条是哪天。
+写 next 之前，先核对她已经做过什么：
+- 把聊天里“我：”说过的话，和她写的情况、追问里提到已经发过的话，都当作已经发出去了。message 不能和其中任何一句相同，也不能只是换个说法再问一遍、再约一遍。
+- 已经问过、约过、回答过的事，steps、brave、confirm 里也不要再叫她做一次，要从现在走到的这一步往下写。
+- 最后一条是她发的，对方还没回时，message 留空，在 hold 里写先等一等、等多久、等的时候做什么。对方是朋友时可以放宽。
+- 上次分析建议的那条消息，如果她已经发了，就写对方怎么回应，不要再拿出来。
 line 按聊天发生的先后排，4 到 8 条，只写关键的变化。
 ${REAL}
 warm 是对方的热情程度，只看行为：主动开头、追问、记得细节、约见并落实、愿意花时间；0冷淡，1偏淡，2温和但不太主动（有问必答，也会夸她，但很少先开口或约见；时冷时热也算这一档，要在 why 里说清是哪一种），3热情，4很热情。回复慢但会补上，不算冷淡。它和 level 分开判断：热情不等于认真，慢热也不等于没意思。avoid 2 条，for 和 against 各 2 到 4 条，symptoms 3 到 4 条，steps 3 条，ifs 3 条（答应、含糊、不回），其他列表 2 到 4 条。JSON 字符串里引用原话时用「」，不要用英文双引号。`;
@@ -429,7 +434,7 @@ const sureT=c=>{c=String(c||'').trim();const m=c.match(/^(?:把握(?:程度|大�
 let retime=false;
 $('tmB').onclick=()=>{if(busy)return;$('more1').onclick();retime=true;show('start');$('when').focus({preventScroll:true})};
 /* 告诉 AI 她的约定和学到的，建议要接着她的成长 */
-const grow=()=>{const p=load(),L=(p.learn||[]).slice(-3);return(p.deal?`她和自己的约定：${p.deal.text}（${md(p.deal.due)}回看）。建议不要和约定冲突。\n`:'')+(L.length?`她回看时写的：\n${L.map(x=>`${md(x.date)}，约定“${x.text}”，${DID[x.did]}。后来：${x.after||'没写'}。学到：${x.got||'没写'}`).join('\n')}\n看见她的变化，没做到也不要责备。\n`:'')};
+const grow=()=>{const p=load(),L=(p.learn||[]).slice(-3);return(p.deal?`她和自己的约定：${p.deal.text}（${md(p.deal.due)}回看）。建议不要和约定冲突。\n`:'')+(L.length?`她回看时写的：\n${L.map(x=>`${md(x.date)}，约定“${x.text}”，${DID[x.did]}。后来：${x.after||'没写'}。学到：${x.got||'没写'}`).join('\n')}\n看见她的变化，没做到也不要责备。\n`:'')+(p.sent?.length?`这些话她已经发给对方了，当作发生过的事，不要再建议发一样或差不多的：\n${p.sent.map(x=>`- ${md(x.date)}前后：${x.text}`).join('\n')}\n`:'')};
 /* 多个人 */
 /* 头像：把新图片放进 img/av/，在这里加上名字就能选 */
 const AV={m1:'戴圆框眼镜的男生',m2:'大笑的男生',m3:'穿白衬衫的男生',m4:'卷发男生',m5:'寸头男生',m6:'半长发男生',m7:'戴耳机的男生',m8:'有胡茬的男生',m9:'戴毛线帽的男生',m10:'在思考的男生',m11:'眨眼的男生',m12:'穿西装外套的男生',w1:'短发女生',w2:'戴贝雷帽的女生',w3:'马尾女生',w4:'戴眼镜的女生',girl:'扎辫子的女孩',cat:'橘猫',bcat:'假装不在乎的黑猫',rabbit:'害羞的兔子',fox:'机灵的狐狸',bear:'困困的小熊',wolf:'穿卫衣的灰狼',pony:'爱笑的小马',capy:'顶着橘子的水豚',hedge:'紧张的刺猬',otter:'抱着贝壳的水獭',penguin:'戴毛线帽的企鹅',pup:'笑着的小狗',robot:'害羞的机器人'},AVK={crush:['m1','m6','m3','m9','m12','m4','m8','m2','m7','m5','m10','m11'],friend:['w1','m9','w3','m2','w4','m11','w2','m5']};
@@ -545,7 +550,7 @@ function draw(r,demo){
   li('yG',y.good);li('yC',y.care);
   const me=r.mine;$('mine').hidden=!me;if(me){$('sI').textContent=me.intro||'';li('sC',me.charge);li('sD',me.drain);li('sW',me.warning);$('sS').innerHTML=arr(me.symptoms).map(x=>`<div class="sym"><b>${esc(x.see)}</b>${esc(x.mean)}</div>`).join('')}
   const old=demo?[]:trend(hist);$('chg').hidden=!r.change;$('chT').textContent=r.change||'';$('tlH').hidden=old.length<2;$('tl').innerHTML=old.length<2?'':old.map(h=>`<li><b>${okD(h.date)?`聊到 ${md(h.date)}`:'较早的一次'}　${t(LV[Math.max(0,Math.min(4,Math.round(+h.level)||0))])}</b><br>${esc(h.headline)}</li>`).join('');
-  $('nS').innerHTML=arr(n.steps).map(x=>`<li><b>${esc(x.when)}</b>${esc(x.do)}</li>`).join('');$('say').textContent=n.message||'';$('gSay').hidden=!n.message;
+  $('nS').innerHTML=arr(n.steps).map(x=>`<li><b>${esc(x.when)}</b>${esc(x.do)}</li>`).join('');sayUI();
   $('nI').innerHTML=arr(n.ifs).map(x=>`<div><b>${esc(x.case)}</b>${esc(x.then)}</div>`).join('');li('nX',n.stop);
   $('mood').textContent=r.mood||'';$('gMood').hidden=!r.mood;$('avoid').innerHTML=arr(n.avoid).map(x=>`<div class="sym"><b>${esc(x.no)}</b>${esc(x.why)}<br>换成：${esc(x.instead)}</div>`).join('');$('gAv').hidden=!arr(n.avoid).length;
   const e=r.need||{};$('gNe').hidden=!e.want;$('nW').textContent=e.want||'';$('nY').textContent=e.say||'';$('nL').textContent=e.line||'';$('brave').textContent=n.brave||'';$('gBr').hidden=!n.brave;
@@ -553,6 +558,17 @@ function draw(r,demo){
   $('more').textContent=$('more1').textContent=`＋ 加入和${r.nick||'TA'}的新聊天`;$('pgN').textContent=r.nick||'TA';$('avI').src=demo?'img/av/robot.jpg':avS(load());$('avL').hidden=true;$('avB').lastChild.hidden=!!demo;realUI(r,demo);$('all').hidden=!!demo;$('upd').textContent=[{friend:'朋友'}[r.kind]||'暧昧对象',demo?'':spanT(r.time)?`聊天时间：${spanT(r.time)}`:r.date?`上次更新：${new Date(r.date).toLocaleDateString('zh-CN',{month:'long',day:'numeric'})}`:''].filter(Boolean).join('，');$('pause').hidden=$('gRa').hidden=!!demo;$('gDe').hidden=!!demo;editD=false;if(!demo){rateUI();dealUI()}$('chkO').hidden=$('calm').hidden=true;
   $('log').replaceChildren(...chat.map(c=>bub(c.role==='user'?'u':'a',c.content)));$('qf').hidden=$('chips').hidden=$('qH').hidden=$('more').hidden=$('more1').hidden=$('all').hidden=!!demo;$('again').textContent=demo?'看完了，回到首页':'撕掉这一页';if(!demo)zwAdd();stUI();show('out')}
 $('cpS').onclick=()=>copy($('say').textContent);
+/* 发过的话不再建议：先看她点过的，再和聊天里“我：”的原话比 */
+const nz=x=>String(x||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),gr=x=>{const s=new Set;for(let i=0;i<x.length-1;i++)s.add(x.slice(i,i+2));return s};
+const turns=log=>String(log||'').split('\n').map(x=>x.match(/^\s*(我|TA)\s*[：:]\s*(.+)/)).filter(Boolean).map(m=>[m[1],m[2]]);
+const said1=(msg,log)=>{const m=nz(msg);if(m.length<4)return false;const M=gr(m),L=turns(log).filter(x=>x[0]==='我').slice(-80).map(x=>nz(x[1]));
+  for(let i=0;i<L.length;i++)for(let k=1,w='';k<=4&&i+k<=L.length;k++){w+=L[i+k-1];if(w.length>m.length*2.5&&k>1)break;const W=gr(w);let c=0;for(const g of M)if(W.has(g))c++;if(c/M.size>=.55)return true}return false};
+function sayUI(){const n=R?.next||{},p=demoOn?{}:load(),m=String(n.message||'').trim(),mk=!!m&&(p.sent||[]).some(x=>x.text===m),au=!!m&&!demoOn&&!mk&&p.okSay!==m&&said1(m,R.log),done=mk||au,T=turns(R?.log),me=!demoOn&&T.length&&T[T.length-1][0]==='我',to=okD(R?.time?.to),fd=R?.kind==='friend',hold=String(n.hold||'').trim();
+  $('gSay').hidden=!m&&!hold;$('sayH').textContent=done?'这句你已经发过了':m?'可以这样发':'现在先不用发';$('say').textContent=m;$('say').hidden=!m||done;
+  $('sayN').textContent=done?(au?'聊天里已经有很像的一句，就不让你再发一遍了。':'记下了，以后不会再建议这一句。')+(fd?'':'先等 TA 回。')+'有了新的对话，再加进来看下一步。':m?(me&&!fd?'最后一条是你发的。可以先等 TA 回，再用这句。':demoOn||!to?'':`这句是按聊到 ${md(to)} 的内容写的。后来又聊过，就先加入新聊天。`):hold;
+  $('sayN').hidden=!$('sayN').textContent;$('cpS').hidden=!m||done;$('snA').hidden=!done||demoOn;$('snB').hidden=!m||demoOn;$('snB').textContent=done?(au?'不是同一句，还是给我看':'点错了，还没发'):'这句我已经发过了'}
+$('snA').onclick=()=>$('more1').onclick();
+$('snB').onclick=()=>{const m=String(R?.next?.message||'').trim(),p=load(),L=p.sent||[];if(!m||demoOn)return;if(L.some(x=>x.text===m))save({sent:L.filter(x=>x.text!==m)});else if($('cpS').hidden)save({okSay:m});else save({sent:[...L,{text:m,date:iso(new Date)}].slice(-12)});sayUI()};
 const L2=a=>arr(a).map(x=>'· '+x).join('\n'),Y2=a=>arr(a).map(x=>`· ${x.see}: ${x.mean}${x.do?' '+x.do:''}`).join('\n');
 const book=(h,m,last)=>[h,m.intro,...[['怎么充电',L2(m.charge)],['什么会耗电',L2(m.drain)],['正确操作',L2(m.use)],['常见现象',Y2(m.symptoms)],[last,L2(m.warning)]].filter(x=>x[1]).map(x=>t(x[0])+'\n'+x[1])].join('\n\n');
 $('cpM').onclick=()=>copy(book($('mH').textContent,R.manual,'使用者须知'));
@@ -704,7 +720,7 @@ async function unpack(x,code){x=x.replace(/\s/g,'');if(!x.startsWith(HEAD))throw
 /* 只收认得的内容，格式不对的丢掉 */
 const isO=x=>x&&typeof x==='object'&&!Array.isArray(x),isD=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x),clean=p=>{if(!isO(p)||typeof p.id!=='string'||!p.id)return null;const o={id:p.id.slice(0,60)},A=(k,f)=>{if(Array.isArray(p[k]))o[k]=p[k].filter(f)};
   if(isO(p.R)&&isO(p.R.manual)&&isO(p.R.next)){o.R=p.R;for(const k of['nick','headline','date','log','confidence','summary'])if(o.R[k]!=null&&typeof o.R[k]!=='string')delete o.R[k]}
-  if(isO(p.draft))o.draft=Object.fromEntries(IN.map(k=>[k,typeof p.draft[k]==='string'?p.draft[k]:'']));A('hist',h=>isO(h)&&typeof h.date==='string');A('chat',c=>isO(c)&&/^(user|assistant)$/.test(c.role)&&typeof c.content==='string');A('whens',isO);A('learn',l=>isO(l)&&isD(l.date)&&DID[l.did]);if(Array.isArray(p.rate))o.rate=[0,1,2].map(i=>Math.max(0,Math.min(5,Math.round(+p.rate[i])||0)));A('egg',()=>true);if(o.egg?.length!==2)delete o.egg;
+  if(isO(p.draft))o.draft=Object.fromEntries(IN.map(k=>[k,typeof p.draft[k]==='string'?p.draft[k]:'']));A('hist',h=>isO(h)&&typeof h.date==='string');A('chat',c=>isO(c)&&/^(user|assistant)$/.test(c.role)&&typeof c.content==='string');A('whens',isO);A('sent',x=>isO(x)&&typeof x.text==='string'&&isD(x.date));if(typeof p.okSay==='string')o.okSay=p.okSay;A('learn',l=>isO(l)&&isD(l.date)&&DID[l.did]);if(Array.isArray(p.rate))o.rate=[0,1,2].map(i=>Math.max(0,Math.min(5,Math.round(+p.rate[i])||0)));A('egg',()=>true);if(o.egg?.length!==2)delete o.egg;
   if(isO(p.deal)&&isD(p.deal.due))o.deal={text:String(p.deal.text||''),due:p.deal.due};for(const k of['kind','av','met','fr','st','bye'])if(typeof p[k]==='string')o[k]=p[k];if(p.avOk)o.avOk=1;if(+p.at)o.at=+p.at;return o.R||o.draft?o:null};
 let mvX='';const mvErr=x=>{$('mvE').textContent=x;$('mvE').hidden=!x},pName='心动手账搬家包.txt';
 const mvOpen=()=>{if(busy)return;mvX='';$('mvR').hidden=true;$('mvC').textContent='';$('mvF').value='';$('mvT').value='';$('mvK').value='';mvErr('');$('mvB').textContent='做一个搬家包';$('mvO').hidden=!DB.people.some(p=>p.R);show('mv')};
